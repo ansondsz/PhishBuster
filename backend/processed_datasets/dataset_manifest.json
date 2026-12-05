@@ -1,0 +1,71 @@
+{
+  "raw_rows": {
+    "UCI PhiUSIIL": 235795,
+    "PhishTank": 42481,
+    "Tranco": 1000000
+  },
+  "raw_total_rows": 1278276,
+  "invalid_or_unparseable_removed": 0,
+  "tranco_host_overlaps_retained": 42911,
+  "ambiguous_exact_uci_urls_removed": 2,
+  "exact_normalized_url_duplicates_removed": 3212,
+  "cleaned_rows": 20000,
+  "cleaned_source_counts": {
+    "UCI PhiUSIIL": 15000,
+    "PhishTank": 5000
+  },
+  "cleaned_class_counts": {
+    "legitimate_candidate": 10000,
+    "phishing": 10000
+  },
+  "deduplication_policy": "Exact normalized URL deduplication only; preserve different URLs/paths on the same host; PhishTank > UCI > Tranco source priority for exact URL conflicts; hostname grouped train/test split.",
+  "label_policy": {
+    "0": "legitimate candidate (Tranco is weak evidence)",
+    "1": "phishing"
+  },
+  "sampling_strategy": "Balanced 10k/10k high-confidence sample; one URL per normalized host; fixed random seed; no feature-based cherry-picking.",
+  "per_class": 10000,
+  "random_seed": 42,
+  "selected_rows": 20000,
+  "selected_class_counts": {
+    "legitimate_candidate": 10000,
+    "phishing": 10000
+  },
+  "selected_source_counts": {
+    "UCI PhiUSIIL": 15000,
+    "PhishTank": 5000
+  },
+  "unique_hosts": 20000,
+  "legitimate_label_source": "UCI PhiUSIIL explicit legitimate class only; Tranco excluded as popularity is not proof of safety.",
+  "phishing_label_sources": {
+    "PhishTank": 5000,
+    "UCI PhiUSIIL": 5000
+  },
+  "full_population_audit": {
+    "raw_rows": {
+      "UCI PhiUSIIL": 235795,
+      "PhishTank": 42481,
+      "Tranco": 1000000
+    },
+    "raw_total_rows": 1278276,
+    "invalid_or_unparseable_removed": 0,
+    "tranco_host_overlaps_retained": 42911,
+    "ambiguous_exact_uci_urls_removed": 2,
+    "exact_normalized_url_duplicates_removed": 3212,
+    "cleaned_rows": 1275062,
+    "cleaned_source_counts": {
+      "Tranco (weak legitimate label)": 999974,
+      "UCI PhiUSIIL": 232758,
+      "PhishTank": 42330
+    },
+    "cleaned_class_counts": {
+      "legitimate_candidate": 1134820,
+      "phishing": 140242
+    },
+    "deduplication_policy": "Exact normalized URL deduplication only; preserve different URLs/paths on the same host; PhishTank > UCI > Tranco source priority for exact URL conflicts; hostname grouped train/test split.",
+    "label_policy": {
+      "0": "legitimate candidate (Tranco is weak evidence)",
+      "1": "phishing"
+    }
+  }
+}

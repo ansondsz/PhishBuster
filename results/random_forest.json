@@ -1,0 +1,30 @@
+{
+  "train_accuracy": 0.9923125,
+  "test_accuracy": 0.98925,
+  "test_precision": 0.9954337899543378,
+  "test_recall": 0.9829659318637275,
+  "test_f1": 0.9891605747416183,
+  "test_roc_auc": 0.9963932355729423,
+  "cv5_accuracy_mean": 0.990625,
+  "cv5_accuracy_std": 0.0010643366478703903,
+  "confusion_matrix": [
+    [
+      1995,
+      9
+    ],
+    [
+      34,
+      1962
+    ]
+  ],
+  "source_test_metrics": {
+    "PhishTank": {
+      "accuracy": 0.9761431411530815,
+      "n": 1006
+    },
+    "UCI PhiUSIIL": {
+      "accuracy": 0.9936539746158984,
+      "n": 2994
+    }
+  }
+}

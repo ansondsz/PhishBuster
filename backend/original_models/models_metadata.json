@@ -1,0 +1,364 @@
+{
+  "project": "PhishBuster",
+  "author": "Anson D'Souza",
+  "trained_at": "2026-11-29T13:50:07+00:00",
+  "python_version": "3.13.5",
+  "sklearn_version": "1.8.0",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "random_state": 42,
+  "split_method": "80/20 GroupShuffleSplit by normalized hostname; same host never crosses train/test",
+  "n_samples": 20000,
+  "n_train": 16000,
+  "n_test": 4000,
+  "class_counts": {
+    "legitimate_candidate": 10000,
+    "phishing": 10000
+  },
+  "source_counts": {
+    "UCI PhiUSIIL": 15000,
+    "PhishTank": 5000
+  },
+  "dataset_audit": {
+    "raw_rows": {
+      "UCI PhiUSIIL": 235795,
+      "PhishTank": 42481,
+      "Tranco": 1000000
+    },
+    "raw_total_rows": 1278276,
+    "invalid_or_unparseable_removed": 0,
+    "tranco_host_overlaps_retained": 42911,
+    "ambiguous_exact_uci_urls_removed": 2,
+    "exact_normalized_url_duplicates_removed": 3212,
+    "cleaned_rows": 20000,
+    "cleaned_source_counts": {
+      "UCI PhiUSIIL": 15000,
+      "PhishTank": 5000
+    },
+    "cleaned_class_counts": {
+      "legitimate_candidate": 10000,
+      "phishing": 10000
+    },
+    "deduplication_policy": "Exact normalized URL deduplication only; preserve different URLs/paths on the same host; PhishTank > UCI > Tranco source priority for exact URL conflicts; hostname grouped train/test split.",
+    "label_policy": {
+      "0": "legitimate candidate (Tranco is weak evidence)",
+      "1": "phishing"
+    },
+    "sampling_strategy": "Balanced 10k/10k high-confidence sample; one URL per normalized host; fixed random seed; no feature-based cherry-picking.",
+    "per_class": 10000,
+    "random_seed": 42,
+    "selected_rows": 20000,
+    "selected_class_counts": {
+      "legitimate_candidate": 10000,
+      "phishing": 10000
+    },
+    "selected_source_counts": {
+      "UCI PhiUSIIL": 15000,
+      "PhishTank": 5000
+    },
+    "unique_hosts": 20000,
+    "legitimate_label_source": "UCI PhiUSIIL explicit legitimate class only; Tranco excluded as popularity is not proof of safety.",
+    "phishing_label_sources": {
+      "PhishTank": 5000,
+      "UCI PhiUSIIL": 5000
+    },
+    "full_population_audit": {
+      "raw_rows": {
+        "UCI PhiUSIIL": 235795,
+        "PhishTank": 42481,
+        "Tranco": 1000000
+      },
+      "raw_total_rows": 1278276,
+      "invalid_or_unparseable_removed": 0,
+      "tranco_host_overlaps_retained": 42911,
+      "ambiguous_exact_uci_urls_removed": 2,
+      "exact_normalized_url_duplicates_removed": 3212,
+      "cleaned_rows": 1275062,
+      "cleaned_source_counts": {
+        "Tranco (weak legitimate label)": 999974,
+        "UCI PhiUSIIL": 232758,
+        "PhishTank": 42330
+      },
+      "cleaned_class_counts": {
+        "legitimate_candidate": 1134820,
+        "phishing": 140242
+      },
+      "deduplication_policy": "Exact normalized URL deduplication only; preserve different URLs/paths on the same host; PhishTank > UCI > Tranco source priority for exact URL conflicts; hostname grouped train/test split.",
+      "label_policy": {
+        "0": "legitimate candidate (Tranco is weak evidence)",
+        "1": "phishing"
+      }
+    }
+  },
+  "class_files": {
+    "legitimate": "processed_datasets/legitimate_urls.txt",
+    "phishing": "processed_datasets/phishing.txt",
+    "legitimate_audit": "processed_datasets/legitimate_urls.csv",
+    "phishing_audit": "processed_datasets/phishing_urls.csv"
+  },
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "num_dots",
+    "num_hyphens",
+    "num_at",
+    "num_question_marks",
+    "num_ampersand",
+    "num_equals",
+    "num_percent",
+    "num_digits",
+    "num_subdomains",
+    "has_ip",
+    "is_https",
+    "has_http_token",
+    "has_prefix_suffix",
+    "has_shortener",
+    "has_redirection",
+    "has_suspicious_word",
+    "digit_ratio"
+  ],
+  "feature_descriptions": {
+    "url_length": "Total number of characters in the URL.",
+    "hostname_length": "Number of characters in the hostname.",
+    "path_length": "Number of characters in the URL path.",
+    "num_dots": "Count of URL dots, discounting the conventional www. prefix.",
+    "num_hyphens": "Count of '-' characters in the URL.",
+    "num_at": "Count of '@' characters (an '@' can hide the real destination).",
+    "num_question_marks": "Count of '?' characters (query parameters).",
+    "num_ampersand": "Count of '&' characters (query parameters).",
+    "num_equals": "Count of '=' characters (query parameters).",
+    "num_percent": "Count of '%' characters (percent-encoding can obscure content).",
+    "num_digits": "Count of digit characters in the URL.",
+    "num_subdomains": "Number of subdomain labels in the hostname.",
+    "has_ip": "1 if the host is a raw IP address instead of a domain name.",
+    "is_https": "1 if the URL uses the https scheme.",
+    "has_http_token": "1 if 'http' appears again after the scheme (a spoofing trick).",
+    "has_prefix_suffix": "1 if the domain contains a '-' (brand look-alike trick).",
+    "has_shortener": "1 if a URL-shortening service is used.",
+    "has_redirection": "1 if '//' appears inside the path (open-redirect pattern).",
+    "has_suspicious_word": "1 if the URL contains a known phishing keyword.",
+    "digit_ratio": "Fraction of the URL made up of digits."
+  },
+  "default_model": "random_forest",
+  "models": {
+    "random_forest": {
+      "display_name": "Random Forest",
+      "metrics": {
+        "test_accuracy": 0.98925,
+        "test_precision": 0.99543,
+        "test_recall": 0.98297,
+        "test_f1": 0.98916,
+        "test_roc_auc": 0.99639,
+        "confusion_matrix": [
+          [
+            1995,
+            9
+          ],
+          [
+            34,
+            1962
+          ]
+        ],
+        "classification_report": {
+          "legitimate_candidate": {
+            "precision": 0.9832429768358797,
+            "recall": 0.9955089820359282,
+            "f1-score": 0.9893379618150261,
+            "support": 2004.0
+          },
+          "phishing": {
+            "precision": 0.9954337899543378,
+            "recall": 0.9829659318637275,
+            "f1-score": 0.9891605747416183,
+            "support": 1996.0
+          },
+          "accuracy": 0.98925,
+          "macro avg": {
+            "precision": 0.9893383833951088,
+            "recall": 0.9892374569498279,
+            "f1-score": 0.9892492682783223,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9893261925819903,
+            "recall": 0.98925,
+            "f1-score": 0.9892494456653955,
+            "support": 4000.0
+          }
+        },
+        "source_test_metrics": {
+          "PhishTank": {
+            "n_test": 1006,
+            "actual_label_counts": {
+              "legitimate_candidate": 0,
+              "phishing": 1006
+            },
+            "accuracy_or_single_class_hit_rate": 0.97614,
+            "phishing_recall": 0.97614
+          },
+          "UCI PhiUSIIL": {
+            "n_test": 2994,
+            "actual_label_counts": {
+              "legitimate_candidate": 2004,
+              "phishing": 990
+            },
+            "accuracy_or_single_class_hit_rate": 0.99365,
+            "phishing_recall": 0.9899,
+            "legitimate_specificity": 0.99551,
+            "roc_auc": 0.99708
+          }
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "display_name": "Histogram Gradient Boosting",
+      "metrics": {
+        "test_accuracy": 0.989,
+        "test_precision": 0.99745,
+        "test_recall": 0.98046,
+        "test_f1": 0.98888,
+        "test_roc_auc": 0.99658,
+        "confusion_matrix": [
+          [
+            1999,
+            5
+          ],
+          [
+            39,
+            1957
+          ]
+        ],
+        "classification_report": {
+          "legitimate_candidate": {
+            "precision": 0.9808635917566242,
+            "recall": 0.9975049900199601,
+            "f1-score": 0.9891142998515586,
+            "support": 2004.0
+          },
+          "phishing": {
+            "precision": 0.9974515800203874,
+            "recall": 0.9804609218436874,
+            "f1-score": 0.9888832743810005,
+            "support": 1996.0
+          },
+          "accuracy": 0.989,
+          "macro avg": {
+            "precision": 0.9891575858885058,
+            "recall": 0.9889829559318237,
+            "f1-score": 0.9889987871162795,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9891409979002419,
+            "recall": 0.989,
+            "f1-score": 0.9889990181417502,
+            "support": 4000.0
+          }
+        },
+        "source_test_metrics": {
+          "PhishTank": {
+            "n_test": 1006,
+            "actual_label_counts": {
+              "legitimate_candidate": 0,
+              "phishing": 1006
+            },
+            "accuracy_or_single_class_hit_rate": 0.97316,
+            "phishing_recall": 0.97316
+          },
+          "UCI PhiUSIIL": {
+            "n_test": 2994,
+            "actual_label_counts": {
+              "legitimate_candidate": 2004,
+              "phishing": 990
+            },
+            "accuracy_or_single_class_hit_rate": 0.99432,
+            "phishing_recall": 0.98788,
+            "legitimate_specificity": 0.9975,
+            "roc_auc": 0.99734
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "metrics": {
+        "test_accuracy": 0.9715,
+        "test_precision": 0.98356,
+        "test_recall": 0.95892,
+        "test_f1": 0.97108,
+        "test_roc_auc": 0.99177,
+        "confusion_matrix": [
+          [
+            1972,
+            32
+          ],
+          [
+            82,
+            1914
+          ]
+        ],
+        "classification_report": {
+          "legitimate_candidate": {
+            "precision": 0.9600778967867576,
+            "recall": 0.9840319361277445,
+            "f1-score": 0.9719073435189749,
+            "support": 2004.0
+          },
+          "phishing": {
+            "precision": 0.9835560123329907,
+            "recall": 0.9589178356713427,
+            "f1-score": 0.9710806697108066,
+            "support": 1996.0
+          },
+          "accuracy": 0.9715,
+          "macro avg": {
+            "precision": 0.9718169545598742,
+            "recall": 0.9714748858995437,
+            "f1-score": 0.9714940066148907,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9717934764443279,
+            "recall": 0.9715,
+            "f1-score": 0.9714948332886989,
+            "support": 4000.0
+          }
+        },
+        "source_test_metrics": {
+          "PhishTank": {
+            "n_test": 1006,
+            "actual_label_counts": {
+              "legitimate_candidate": 0,
+              "phishing": 1006
+            },
+            "accuracy_or_single_class_hit_rate": 0.94533,
+            "phishing_recall": 0.94533
+          },
+          "UCI PhiUSIIL": {
+            "n_test": 2994,
+            "actual_label_counts": {
+              "legitimate_candidate": 2004,
+              "phishing": 990
+            },
+            "accuracy_or_single_class_hit_rate": 0.98029,
+            "phishing_recall": 0.97273,
+            "legitimate_specificity": 0.98403,
+            "roc_auc": 0.99261
+          }
+        }
+      }
+    }
+  },
+  "label_definition": {
+    "0": "legitimate candidate (Tranco ranking is weak evidence, not proof of safety)",
+    "1": "verified/reported phishing or PhiUSIIL phishing label"
+  },
+  "limitations": [
+    "Tranco is a popularity ranking and is used only as a weak legitimate-candidate label.",
+    "PhishTank contributes phishing-only rows; its source-specific test score is a hit rate, not a two-class accuracy.",
+    "The model analyzes URL text only; it does not fetch pages, inspect HTML, DNS, TLS, redirects or live content.",
+    "Metrics are held-out dataset metrics and do not guarantee real-world detection performance."
+  ],
+  "training_seconds": 1.39
+}
