@@ -11,6 +11,40 @@ machine learning models.
 The application analyzes URL text without contacting
 or visiting the target website.
 
+## Application Preview
+
+### PhishBuster Dashboard
+
+A modern, interactive dashboard for machine learning-powered phishing URL detection.
+
+![PhishBuster Dashboard](screenshots/dashboard.png)
+
+### URL Detection Results
+
+| Legitimate Prediction | Phishing Prediction |
+| :---: | :---: |
+| ![Legitimate Result](screenshots/legitimate-result.png) | ![Phishing Result](screenshots/phishing-result.png) |
+
+### URL Security & Multi-Model Analysis
+
+Compare predictions across multiple machine learning models and examine URL-based security indicators.
+
+![Multi-Model Analysis](screenshots/model-analysis.png)
+
+### Model Performance
+
+Explore model evaluation metrics, including accuracy, F1 score, ROC AUC, and training and testing statistics.
+
+![Model Performance](screenshots/model-performance.png)
+
+### Scan Statistics & History
+
+Track previous URL scans, prediction results, and overall scanning statistics.
+
+![Scan History](screenshots/scan-history.png)
+
+---
+
 ## ✨ Features
 
 - Phishing and legitimate URL classification
