@@ -1243,3 +1243,70 @@ button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
 .history-model-badge {display:inline-block;border-radius:999px;padding:5px 9px;background:#e5d8fa;color:#321075;font-weight:650;white-space:nowrap;}
 .history-date svg,.history-url-button svg {color:#6515d9;}
 @media(max-width:760px){.refresh-metrics .metrics-bar{grid-template-columns:repeat(2,minmax(0,1fr));}.refresh-metrics .refresh-metric{padding:12px;min-height:110px;}.refresh-metric-label{font-size:.8rem;gap:6px;}.refresh-metric-label svg{width:24px;height:24px;flex-basis:24px;}.refresh-heading{gap:10px;}.refresh-history .history-clear-button{margin-left:0;}}
+
+
+/* Enhanced URL Security Analysis */
+
+.security-symbol.neutral {
+  color: #5368b5;
+  background: #e2e8ff;
+  border: 1px solid #cdd7fa;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.security-badge.neutral {
+  color: #465ba5;
+  background: #e2e8ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.security-summary {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid;
+}
+
+.security-summary.threat {
+  background: #fff0f1;
+  border-color: #f2c5cc;
+  color: #b42338;
+}
+
+.security-summary.informational {
+  background: #eef1ff;
+  border-color: #d5dcfa;
+  color: #465ba5;
+}
+
+.security-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.security-summary-heading svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.security-summary p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+

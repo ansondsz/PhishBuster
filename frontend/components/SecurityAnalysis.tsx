@@ -13,6 +13,7 @@ export default function SecurityAnalysis({
 
   const https = parsed.protocol === "https:";
   const length = result.url.length;
+  const isPhishing = result.is_phishing;
 
   const keywords = [
     "login", "verify", "secure", "account",
@@ -34,7 +35,7 @@ export default function SecurityAnalysis({
   const checks = [
     {
       text: https
-        ? "HTTPS protocol detected"
+        ? "HTTPS detected (not proof of safety)"
         : "Unencrypted HTTP protocol",
       risk: !https,
     },
@@ -65,8 +66,12 @@ export default function SecurityAnalysis({
   return (
     <section className="analysis-panel">
       <h2 className="analysis-heading">
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" strokeWidth="1.8">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
           <path d="M12 2 3 6v6c0 5 4 8 9 10
             5-2 9-5 9-10V6Z" />
           <path d="m8 12 3 3 5-6" />
@@ -79,10 +84,11 @@ export default function SecurityAnalysis({
           <div className="security-row" key={index}>
             <span
               className={`security-symbol ${
-                check.risk ? "risk" : "positive"
+                check.risk ? "risk" : "neutral"
               }`}
+              aria-hidden="true"
             >
-              {check.risk ? "!" : "✓"}
+              {check.risk ? "!" : "i"}
             </span>
 
             <span className="security-text">
@@ -91,18 +97,54 @@ export default function SecurityAnalysis({
 
             <span
               className={`security-badge ${
-                check.risk ? "risk" : "positive"
+                check.risk ? "risk" : "neutral"
               }`}
             >
-              {check.risk ? "Risk" : "Positive"}
+              {check.risk ? "Risk" : "Neutral"}
             </span>
           </div>
         ))}
       </div>
 
+      <div
+        className={`security-summary ${
+          isPhishing ? "threat" : "informational"
+        }`}
+      >
+        <div className="security-summary-heading">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2 3 6v6c0 5 4 8 9 10
+              5-2 9-5 9-10V6Z" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+
+          <strong>
+            {isPhishing
+              ? "Potential Phishing Threat"
+              : "Legitimate URL Prediction"}
+          </strong>
+        </div>
+
+        <p>
+          {isPhishing
+            ? "The selected machine learning model has identified this URL as potentially malicious. Normal URL characteristics do not guarantee website safety."
+            : "The selected machine learning model predicts this URL as legitimate. However, this prediction does not guarantee that the website is safe."}
+        </p>
+      </div>
+
       <p className="analysis-note">
-        URL-based security indicators, not proof of safety
-        or the model's exact reasoning.
+        These are URL-based heuristic indicators, not live
+        website verification or the model&apos;s exact reasoning.
+        A risk indicator alone does not prove phishing.
       </p>
     </section>
   );
